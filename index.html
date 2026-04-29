@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Source Theory Group — Zero-Human Operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-primary:#0a0a0f;
+  --bg-elevated:#111118;
+  --bg-card:#16161f;
+  --border-subtle:rgba(255,255,255,.06);
+  --border-hover:rgba(255,255,255,.12);
+  --text-primary:#f0f0f2;
+  --text-secondary:#9a9aab;
+  --text-muted:#5f5f72;
+  --accent:#6c5ce7;
+  --accent-light:#8b7cf7;
+  --accent-glow:rgba(108,92,231,.25);
+  --accent-subtle:rgba(108,92,231,.08);
+  --green:#00c9a7;
+  --green-glow:rgba(0,201,167,.15);
+  --radius-sm:8px;
+  --radius-md:14px;
+  --radius-lg:20px;
+  --font:'Inter',system-ui,-apple-system,sans-serif;
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:var(--font);background:var(--bg-primary);color:var(--text-primary);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+
+/* ── Nav ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 0;transition:background .3s,backdrop-filter .3s}
+nav.scrolled{background:rgba(10,10,15,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border-subtle)}
+.nav-inner{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.02em;color:var(--text-primary)}
+.logo span{color:var(--accent-light)}
+.nav-cta{font-size:13px;font-weight:600;padding:9px 20px;border-radius:100px;border:1px solid var(--border-subtle);color:var(--text-secondary);transition:all .25s}
+.nav-cta:hover{border-color:var(--accent);color:var(--text-primary);background:var(--accent-subtle)}
+
+/* ── Hero ── */
+.hero{padding:180px 0 100px;text-align:center;position:relative}
+.hero::before{content:'';position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,var(--accent-glow) 0%,transparent 70%);pointer-events:none;opacity:.5}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 18px 7px 8px;border-radius:100px;background:var(--accent-subtle);border:1px solid rgba(108,92,231,.18);font-size:13px;font-weight:500;color:var(--accent-light);margin-bottom:32px}
+.hero-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--accent-light);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.85)}}
+.hero h1{font-size:clamp(36px,6vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1.08;margin-bottom:20px;max-width:800px;margin-left:auto;margin-right:auto}
+.hero h1 .gradient{background:linear-gradient(135deg,var(--accent-light),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:clamp(17px,2.2vw,21px);color:var(--text-secondary);max-width:560px;margin:0 auto 48px;font-weight:400;line-height:1.55}
+
+/* ── CTAs ── */
+.cta-group{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 32px;border-radius:12px;font-size:15px;font-weight:600;transition:all .25s;cursor:pointer;border:none;font-family:var(--font)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 0 0 1px var(--accent),0 8px 30px var(--accent-glow)}
+.btn-primary:hover{background:var(--accent-light);transform:translateY(-2px);box-shadow:0 0 0 1px var(--accent-light),0 12px 40px var(--accent-glow)}
+.btn-secondary{background:transparent;color:var(--text-secondary);border:1px solid var(--border-subtle)}
+.btn-secondary:hover{border-color:var(--border-hover);color:var(--text-primary);background:var(--bg-elevated)}
+.btn svg{width:18px;height:18px}
+
+/* ── Outcomes ── */
+.outcomes{padding:100px 0;position:relative}
+.outcomes-label{text-align:center;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:60px}
+.outcomes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:var(--border-subtle);border-radius:var(--radius-lg);overflow:hidden}
+.outcome-card{background:var(--bg-elevated);padding:44px 36px;position:relative;transition:background .3s}
+.outcome-card:hover{background:var(--bg-card)}
+.outcome-icon{width:44px;height:44px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;margin-bottom:24px;font-size:22px}
+.outcome-icon.purple{background:var(--accent-subtle);color:var(--accent-light)}
+.outcome-icon.teal{background:var(--green-glow);color:var(--green)}
+.outcome-icon.white{background:rgba(255,255,255,.06);color:var(--text-primary)}
+.outcome-card h3{font-size:19px;font-weight:700;letter-spacing:-.02em;margin-bottom:10px;line-height:1.3}
+.outcome-card p{font-size:15px;color:var(--text-secondary);line-height:1.6}
+.outcome-stat{font-size:32px;font-weight:800;letter-spacing:-.03em;background:linear-gradient(135deg,var(--accent-light),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px}
+
+/* ── Social proof ── */
+.proof{padding:60px 0 100px;text-align:center}
+.proof-line{position:relative;display:inline-block;padding:20px 32px;border-radius:var(--radius-md);background:var(--bg-elevated);border:1px solid var(--border-subtle)}
+.proof-line p{font-size:15px;color:var(--text-secondary);font-weight:500}
+.proof-line p strong{color:var(--text-primary);font-weight:600}
+.proof-avatars{display:flex;justify-content:center;margin-bottom:14px}
+.proof-avatars .dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--bg-primary);margin-left:-8px;background:var(--bg-card)}
+.proof-avatars .dot:first-child{margin-left:0}
+.proof-avatars .dot:nth-child(1){background:linear-gradient(135deg,#6c5ce7,#a29bfe)}
+.proof-avatars .dot:nth-child(2){background:linear-gradient(135deg,#00c9a7,#55efc4)}
+.proof-avatars .dot:nth-child(3){background:linear-gradient(135deg,#fd79a8,#e84393)}
+.proof-avatars .dot:nth-child(4){background:linear-gradient(135deg,#fdcb6e,#f39c12)}
+
+/* ── Form section ── */
+.intake{padding:100px 0 120px}
+.intake-card{max-width:580px;margin:0 auto;padding:48px 44px;background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:var(--radius-lg)}
+.intake-card h2{font-size:24px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
+.intake-card .sub{font-size:14px;color:var(--text-secondary);margin-bottom:32px}
+.form-group{margin-bottom:24px}
+.form-group label{display:block;font-size:13px;font-weight:600;color:var(--text-secondary);margin-bottom:8px;letter-spacing:.01em}
+.form-group select,.form-group textarea,.form-group input{width:100%;padding:13px 16px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);background:var(--bg-primary);color:var(--text-primary);font-size:15px;font-family:var(--font);transition:border-color .2s;appearance:none;outline:none}
+.form-group select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%239a9aab' viewBox='0 0 16 16'%3E%3Cpath d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+.form-group select:focus,.form-group textarea:focus,.form-group input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-subtle)}
+.form-group textarea{resize:vertical;min-height:90px;line-height:1.5}
+.form-group textarea::placeholder{color:var(--text-muted)}
+.form-group input::placeholder{color:var(--text-muted)}
+.char-count{font-size:11px;color:var(--text-muted);text-align:right;margin-top:4px}
+.form-submit{margin-top:8px}
+.form-submit .btn{width:100%;justify-content:center}
+.form-note{text-align:center;font-size:12px;color:var(--text-muted);margin-top:16px}
+
+/* ── Footer ── */
+footer{padding:40px 0;border-top:1px solid var(--border-subtle);text-align:center}
+footer p{font-size:13px;color:var(--text-muted)}
+
+/* ── Responsive ── */
+@media(max-width:768px){
+  .hero{padding:140px 0 70px}
+  .hero::before{width:100%;opacity:.3}
+  .outcome-card{padding:32px 28px}
+  .outcomes-grid{grid-template-columns:1fr}
+  .intake-card{padding:36px 28px}
+  .cta-group{flex-direction:column;align-items:center}
+  .btn{width:100%;justify-content:center}
+}
+
+/* ── Animations ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-badge{animation:fadeUp .7s ease both}
+.hero h1{animation:fadeUp .7s .1s ease both}
+.hero p{animation:fadeUp .7s .2s ease both}
+.cta-group{animation:fadeUp .7s .3s ease both}
+.outcomes{animation:fadeUp .6s .1s ease both}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav id="nav">
+  <div class="container nav-inner">
+    <div class="logo">Source<span>Theory</span></div>
+    <a href="#intake" class="nav-cta">Get in Touch</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Now accepting inquiries
+    </div>
+    <h1>We automate the work you<br><span class="gradient">shouldn't be doing</span></h1>
+    <p>Zero-Human Operations for teams that want to scale without headcount</p>
+    <div class="cta-group">
+      <a href="#intake" class="btn btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Request a Discovery Call
+      </a>
+      <a href="#intake" class="btn btn-secondary">Join the Waitlist</a>
+    </div>
+  </div>
+</section>
+
+<!-- Outcomes -->
+<section class="outcomes">
+  <div class="container">
+    <p class="outcomes-label">What you walk away with</p>
+    <div class="outcomes-grid">
+      <div class="outcome-card">
+        <div class="outcome-icon purple">&#9881;</div>
+        <div class="outcome-stat">60-80%</div>
+        <h3>Cut operational overhead</h3>
+        <p>We automate your repeatable workflows end-to-end — no more humans pushing paper between systems.</p>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-icon teal">&#9889;</div>
+        <div class="outcome-stat">Days</div>
+        <h3>Ship in days, not quarters</h3>
+        <p>Our agent workforce deploys and adapts in real time. No 6-month integration projects.</p>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-icon white">&#36;</div>
+        <div class="outcome-stat">Fixed</div>
+        <h3>Pay for outcomes, not hours</h3>
+        <p>Fixed monthly cost. No hiring, no training, no turnover. You pay for what gets done.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Social proof -->
+<section class="proof">
+  <div class="container">
+    <div class="proof-line">
+      <div class="proof-avatars">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <p><strong>Built by operators</strong> who've shipped AI systems at scale</p>
+    </div>
+  </div>
+</section>
+
+<!-- Intake form -->
+<section class="intake" id="intake">
+  <div class="container">
+    <div class="intake-card">
+      <h2>Tell us where it hurts</h2>
+      <p class="sub">Three questions. Thirty seconds. We'll take it from here.</p>
+      <form id="intake-form" action="#" method="POST">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="you@company.com">
+        </div>
+        <div class="form-group">
+          <label for="company-size">Company size</label>
+          <select id="company-size" name="company_size" required>
+            <option value="" disabled selected>Select your range</option>
+            <option value="1-10">1–10 people</option>
+            <option value="11-50">11–50 people</option>
+            <option value="51-200">51–200 people</option>
+            <option value="200+">200+ people</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="top-pain">Top pain right now</label>
+          <textarea id="top-pain" name="top_pain" maxlength="280" required placeholder="e.g. We spend 20 hrs/wk manually reconciling orders across Shopify, Stripe, and our ERP…"></textarea>
+          <div class="char-count"><span id="char-count">0</span>/280</div>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="btn btn-primary">Request a Discovery Call</button>
+        </div>
+        <p class="form-note">Free 30-min call · No commitment · We'll send a proposal within 48 hrs</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p>&copy; 2026 Source Theory Group. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// Character counter
+const textarea = document.getElementById('top-pain');
+const counter = document.getElementById('char-count');
+textarea.addEventListener('input', () => {
+  counter.textContent = textarea.value.length;
+});
+
+// Form submission — mailto fallback (credential-free)
+document.getElementById('intake-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const size = document.getElementById('company-size').value;
+  const pain = document.getElementById('top-pain').value;
+
+  const subject = encodeURIComponent('Source Theory — Discovery Call Request');
+  const body = encodeURIComponent(
+    'Name: ' + name + '\n' +
+    'Email: ' + email + '\n' +
+    'Company size: ' + size + '\n\n' +
+    'Top pain:\n' + pain
+  );
+
+  window.location.href = 'mailto:hello@sourcetheorygroup.com?subject=' + subject + '&body=' + body;
+});
+</script>
+</body>
+</html>
